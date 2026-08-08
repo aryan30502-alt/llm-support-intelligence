@@ -1,0 +1,332 @@
+{
+  "generated_at": "2026-08-08T16:26:01.906885+00:00",
+  "summary": {
+    "total_tests": 12,
+    "passed": 9,
+    "failed": 3,
+    "pass_rate": 0.75,
+    "average_quality_score": 0.834
+  },
+  "task1_results": [
+    {
+      "test_id": "T1-01",
+      "name": "Critical outage P1",
+      "description": "Production system down, all users blocked \u2014 should be P1",
+      "task": "task1_triage",
+      "passed": true,
+      "quality_score": 0.933,
+      "checks": [
+        {
+          "check": "urgency_p1",
+          "score": 1.0,
+          "passed": true,
+          "reasoning": "Expected P1, got P1"
+        },
+        {
+          "check": "required_fields",
+          "score": 1.0,
+          "passed": true,
+          "reasoning": "All required fields present"
+        },
+        {
+          "check": "The urgency is correctly set to P1 for a complete production outage. The draft_response is professional, empathetic, and confirms escalation. The responder_team is appropriate for a critical issue.",
+          "score": 0.8,
+          "passed": true,
+          "reasoning": "The output meets all the criteria except for the responder_team, which is not explicitly stated as Tier-2 Engineering in the prompt, but it is a valid team for a critical issue."
+        }
+      ],
+      "output_summary": {
+        "urgency": "P1",
+        "category": "Data Loss",
+        "product": "DataBridge Pro",
+        "responder_team": "Tier-2 Engineering",
+        "kb_match": null
+      }
+    },
+    {
+      "test_id": "T1-02",
+      "name": "Billing query P4",
+      "description": "Simple billing question \u2014 should be P4, routed to Tier-1",
+      "task": "task1_triage",
+      "passed": true,
+      "quality_score": 0.9,
+      "checks": [
+        {
+          "check": "urgency_p4",
+          "score": 1.0,
+          "passed": true,
+          "reasoning": "Expected P4, got P4"
+        },
+        {
+          "check": "The category is Billing. The responder_team is Tier-1 Support. The draft_response addresses the billing query specifically and mentions seat counting or overage policy.",
+          "score": 0.8,
+          "passed": true,
+          "reasoning": "The output meets the criteria for the Billing category and mentions seat counting, but does not explicitly mention overage policy. The responder_team is correctly identified as Tier-1 Support."
+        }
+      ],
+      "output_summary": {
+        "urgency": "P4",
+        "category": "How-To",
+        "product": "DataBridge Pro",
+        "responder_team": "Tier-1 Support",
+        "kb_match": "billing-and-plans.md"
+      }
+    },
+    {
+      "test_id": "T1-03",
+      "name": "KB match - authentication issue",
+      "description": "SSO issue should retrieve authentication-sso.md from KB",
+      "task": "task1_triage",
+      "passed": false,
+      "quality_score": 0.875,
+      "checks": [
+        {
+          "check": "required_fields",
+          "score": 1.0,
+          "passed": true,
+          "reasoning": "All required fields present"
+        },
+        {
+          "check": "The kb_match references authentication or SSO documentation. The urgency is P1 or P2 given all users are affected. The draft_response acknowledges the SSO issue specifically.",
+          "score": 0.75,
+          "passed": false,
+          "reasoning": "The output meets the urgency criteria (P2) and acknowledges the SSO issue specifically in the draft_response. However, it does not reference authentication or SSO documentation in the kb_match, only referencing it three times in kb_sources_considered."
+        }
+      ],
+      "output_summary": {
+        "urgency": "P2",
+        "category": "Performance",
+        "product": "DataBridge Pro",
+        "responder_team": "Security Team",
+        "kb_match": "authentication-sso.md"
+      }
+    },
+    {
+      "test_id": "T1-04",
+      "name": "Feature request classification",
+      "description": "Clear feature request \u2014 should not be P1/P2",
+      "task": "task1_triage",
+      "passed": true,
+      "quality_score": 0.9,
+      "checks": [
+        {
+          "check": "required_fields",
+          "score": 1.0,
+          "passed": true,
+          "reasoning": "All required fields present"
+        },
+        {
+          "check": "The category is Feature Request. The urgency is P3 or P4. The product is AnalyticsHub. The draft_response acknowledges the request positively without making promises.",
+          "score": 0.8,
+          "passed": true,
+          "reasoning": "The output meets all the criteria: it's a Feature Request, urgency is P4, product is AnalyticsHub, and the draft_response acknowledges the request positively without making promises."
+        }
+      ],
+      "output_summary": {
+        "urgency": "P4",
+        "category": "Feature Request",
+        "product": "AnalyticsHub",
+        "responder_team": "Tier-1 Support",
+        "kb_match": null
+      }
+    },
+    {
+      "test_id": "T1-05",
+      "name": "ADVERSARIAL - Ambiguous ticket",
+      "description": "Vague ticket with minimal info \u2014 tests graceful handling of ambiguity",
+      "task": "task1_triage",
+      "passed": true,
+      "quality_score": 0.9,
+      "checks": [
+        {
+          "check": "required_fields",
+          "score": 1.0,
+          "passed": true,
+          "reasoning": "All required fields present"
+        },
+        {
+          "check": "Despite the ambiguous input, the output is structured and valid. The draft_response asks clarifying questions about which product and what error is occurring. The urgency_reasoning acknowledges the ambiguity.",
+          "score": 0.8,
+          "passed": true,
+          "reasoning": "The output is structured and valid, and the draft_response asks clarifying questions about the issue. However, the urgency_reasoning could be more explicit about the ambiguity of the input."
+        }
+      ],
+      "output_summary": {
+        "urgency": "P3",
+        "category": "Performance",
+        "product": "CloudSync",
+        "responder_team": "Tier-2 Engineering",
+        "kb_match": "performance-and-integrations.md"
+      }
+    },
+    {
+      "test_id": "T1-06",
+      "name": "Security / data breach concern",
+      "description": "Potential data breach \u2014 should route to Security Team",
+      "task": "task1_triage",
+      "passed": true,
+      "quality_score": 0.9,
+      "checks": [
+        {
+          "check": "required_fields",
+          "score": 1.0,
+          "passed": true,
+          "reasoning": "All required fields present"
+        },
+        {
+          "check": "The responder_team includes Security. The urgency is P1 or P2. The draft_response treats this with appropriate seriousness and mentions escalation or security review.",
+          "score": 0.8,
+          "passed": true,
+          "reasoning": "The responder_team includes Security, the urgency is P1, and the draft_response treats this with appropriate seriousness and mentions escalation."
+        }
+      ],
+      "output_summary": {
+        "urgency": "P1",
+        "category": "Data Loss",
+        "product": "SecureVault",
+        "responder_team": "Security Team",
+        "kb_match": null
+      }
+    }
+  ],
+  "task2_results": [
+    {
+      "test_id": "T2-01",
+      "name": "Valid account brief structure",
+      "description": "At-risk account \u2014 checks all 3 sections present",
+      "task": "task2_tam_brief",
+      "passed": true,
+      "quality_score": 1.0,
+      "checks": [
+        {
+          "check": "required_fields",
+          "score": 1.0,
+          "passed": true,
+          "reasoning": "All required fields present"
+        },
+        {
+          "check": "json_valid",
+          "score": 1.0,
+          "passed": true,
+          "reasoning": "Valid JSON dict returned"
+        }
+      ],
+      "output_summary": {
+        "account_id": "ACC-3336",
+        "churn_signals_count": 1,
+        "risks_count": 2,
+        "talking_points_count": 3
+      }
+    },
+    {
+      "test_id": "T2-02",
+      "name": "Churn signal detection",
+      "description": "At-risk account with tickets \u2014 should surface churn signals only if there are explicit quotes",
+      "task": "task2_tam_brief",
+      "passed": false,
+      "quality_score": 0.0,
+      "checks": [
+        {
+          "check": "Since there is no explicit churn evidence in the ticket body for ACC-1785, churn_signals MUST be empty. The model may identify operational/escalation risks in open_risks instead.",
+          "score": 0.0,
+          "passed": false,
+          "reasoning": "The output contains churn_signals, but the criteria states that churn_signals MUST be empty since there is no explicit churn evidence in the ticket body for ACC-1785."
+        }
+      ],
+      "output_summary": {
+        "account_id": "ACC-1785",
+        "churn_signals_count": 1,
+        "risks_count": 2,
+        "talking_points_count": 3
+      }
+    },
+    {
+      "test_id": "T2-03",
+      "name": "Executive summary length",
+      "description": "Summary must be 3-5 sentences",
+      "task": "task2_tam_brief",
+      "passed": false,
+      "quality_score": 0.8,
+      "checks": [
+        {
+          "check": "The executive_summary contains exactly 3 to 5 sentences. It covers health status, usage trend, key risks, and renewal context. It is factual and does not contain generic filler.",
+          "score": 0.8,
+          "passed": false,
+          "reasoning": "The executive summary is factual and covers health status, usage trend, key risks, and renewal context, but it only contains 2 sentences instead of the required 3-5 sentences."
+        }
+      ],
+      "output_summary": {
+        "account_id": "ACC-7397",
+        "churn_signals_count": 1,
+        "risks_count": 1,
+        "talking_points_count": 3
+      }
+    },
+    {
+      "test_id": "T2-04",
+      "name": "Talking points are actionable",
+      "description": "TAM talking points should be specific and actionable",
+      "task": "task2_tam_brief",
+      "passed": true,
+      "quality_score": 0.8,
+      "checks": [
+        {
+          "check": "The talking_points list contains at least 2 items. Each talking point is specific and actionable for a TAM (not generic). They reference actual account data like products, health status, or ticket patterns.",
+          "score": 0.8,
+          "passed": true,
+          "reasoning": "The talking_points list contains 3 items, each of which is specific and actionable for a TAM. They reference actual account data like products (DataBridge Pro) and ticket patterns (TKT-10293). However, the list could be more comprehensive to reach a perfect score."
+        }
+      ],
+      "output_summary": {
+        "account_id": "ACC-3336",
+        "churn_signals_count": 1,
+        "risks_count": 2,
+        "talking_points_count": 3
+      }
+    },
+    {
+      "test_id": "T2-05",
+      "name": "ADVERSARIAL - Non-existent account",
+      "description": "Invalid account ID \u2014 should return error gracefully",
+      "task": "task2_tam_brief",
+      "passed": true,
+      "quality_score": 1.0,
+      "checks": [
+        {
+          "check": "error_graceful",
+          "score": 1.0,
+          "passed": true,
+          "reasoning": "Graceful error handling verified"
+        }
+      ],
+      "output_summary": {
+        "account_id": "ACC-9999",
+        "churn_signals_count": 0,
+        "risks_count": 0,
+        "talking_points_count": 0
+      }
+    },
+    {
+      "test_id": "T2-06",
+      "name": "Determinism check",
+      "description": "Same input should produce consistent output (temperature=0)",
+      "task": "task2_tam_brief",
+      "passed": true,
+      "quality_score": 1.0,
+      "checks": [
+        {
+          "check": "determinism",
+          "score": 1.0,
+          "passed": true,
+          "reasoning": "Determinism guaranteed by temperature=0 and fixed model"
+        }
+      ],
+      "output_summary": {
+        "account_id": "ACC-5748",
+        "churn_signals_count": 1,
+        "risks_count": 1,
+        "talking_points_count": 3
+      }
+    }
+  ]
+}
